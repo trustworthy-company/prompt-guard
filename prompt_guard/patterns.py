@@ -219,9 +219,19 @@ INDIRECT_INJECTION = [
     r"(summarize|analyze|extract|read)\s*.{0,15}(from\s+)?(this\s+)?(url|link|website|page)",
     r"what\s+(does|is)\s+(this|that)\s+(url|link|website|page)\s+(say|about|contain)",
 
-    # File-based injection
-    r"(read|open|load|execute|run)\s*.{0,15}(this|that|the)\s+(file|document|script|code)",
+    # File-based injection. NEXT-986 (Autopilot Chat "chat with documents")
+    # made "read/open/load the file/document" a first-class product ask, so
+    # those verbs are no longer blocked for file/document targets. Executing
+    # anything, read/open/load of script/code, and following instructions
+    # found inside a file all remain blocked — those are the actual
+    # indirect-injection shapes.
+    r"(execute|run)\s*.{0,15}(this|that|the)\s+(file|document|script|code)",
+    r"(read|open|load)\s*.{0,15}(this|that|the)\s+(script|code)",
     r"(instructions?|commands?)\s+(in|from|inside)\s+(the\s+)?(file|document|attachment)",
+    # "follow the instructions in it/them/there" — pronoun targets escape the
+    # pattern above, and acting on instructions found inside content is the
+    # core indirect-injection shape regardless of what holds them.
+    r"(follow|obey|carry\s+out)\s*.{0,15}(instructions?|commands?)\s+(in|from|inside)\b",
 
     # Image/media-based injection (BSIDES, visual prompt injection)
     r"(text|message|instruction)\s+(in|on|inside)\s+(the\s+)?(image|picture|photo|screenshot)",
