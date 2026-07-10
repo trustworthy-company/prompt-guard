@@ -62,7 +62,7 @@ full = [
 # Installs everything needed to run the full pytest suite including
 # tests/test_app.py (FastAPI client) and language-detection cases.
 dev = [
-    "pytest>=7.0",
+    "pytest>=9.0.3",
     "langdetect>=1.0.9",
     "fastapi>=0.100",
     "httpx>=0.24",
