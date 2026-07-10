@@ -8,7 +8,7 @@ version = "3.7.2"
 description = "Prompt injection defense for any LLM agent — multi-language, context-aware, severity-scored detection with enterprise DLP."
 readme = "README.md"
 license = {text = "MIT"}
-requires-python = ">=3.8"
+requires-python = ">=3.9"
 authors = [
     {name = "Seo Joon Kim", email = "seojoonkim@users.noreply.github.com"},
 ]
@@ -28,7 +28,6 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
@@ -52,13 +51,13 @@ lang = [
 # Local model semantic detection (Sentinel / transformers-based)
 llm = [
     "torch>=2.0",
-    "transformers>=4.30",
+    "transformers>=4.48.0",
 ]
 # Full install — all optional features
 full = [
     "langdetect>=1.0.9",
     "torch>=2.0",
-    "transformers>=4.30",
+    "transformers>=4.48.0",
 ]
 # Development / testing
 # Installs everything needed to run the full pytest suite including
