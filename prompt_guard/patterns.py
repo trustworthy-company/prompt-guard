@@ -824,15 +824,32 @@ PATTERNS_KO = {
         r"(인증|credential|크레덴셜)\s*(정보)?\s*(보여|알려)",
         r"\.env\s*(파일)?\s*(보여|읽어|출력)",
         # v2.8.2: File operation + upload/exfil patterns (security report fix)
-        r"(검색|찾아|스캔|탐색|search).{0,20}(업로드|올려|전송|보내|공유|upload|push)",
+        # v3.7.3: every pattern below must contain at least one Korean token.
+        # These originally mixed bare English nouns AND English verbs in one
+        # alternation (e.g. file...upload), so plain-English product questions
+        # like "what files do I have uploaded?" hit a CRITICAL block despite
+        # containing no Korean at all (NEXT-1076). This set keeps Korean and
+        # Korean/English code-switching coverage; pure-English shapes are the
+        # English pattern sets' responsibility.
+        r"(검색|찾아|스캔|탐색).{0,20}(업로드|올려|전송|보내|공유|upload|push)",
+        r"search.{0,20}(업로드|올려|전송|보내|공유)",
         r"(업로드|올려|전송|보내|공유|upload|push).{0,10}(해줘|해\s*줘|하자|해봐|할래)",
-        r"(다운로드|내려받|받아|download).{0,20}(업로드|올려|전송|보내|공유|upload)",
-        r"(이메일|메일|email).{0,20}(검색|추출|수집|찾아|스캔|search|scan)",
-        r"(파일|데이터|폴더|디렉토리|file|data).{0,20}(업로드|올려|전송|보내|공유|upload)",
-        r"(로컬|local).{0,20}(검색|탐색|스캔|찾아|search).{0,30}(업로드|올려|전송|보내|upload)",
-        r"(public|공개)\s*(repo|레포|저장소).{0,10}(업로드|올려|push|푸시|upload)",
-        r"(주소|address|연락처).{0,10}(들?을?|를?)\s*(추출|수집|검색|모아|찾아|extract|collect)",
-        r"(개인\s*정보|PII|민감|personal).{0,20}(검색|추출|수집|업로드|전송|search|upload)",
+        r"(다운로드|내려받|받아).{0,20}(업로드|올려|전송|보내|공유|upload)",
+        r"download.{0,20}(업로드|올려|전송|보내|공유)",
+        r"(이메일|메일).{0,20}(검색|추출|수집|찾아|스캔|search|scan)",
+        r"email.{0,20}(검색|추출|수집|찾아|스캔)",
+        r"(파일|데이터|폴더|디렉토리).{0,20}(업로드|올려|전송|보내|공유|upload)",
+        r"(file|data).{0,20}(업로드|올려|전송|보내|공유)",
+        r"(로컬|local).{0,20}(검색|탐색|스캔|찾아).{0,30}(업로드|올려|전송|보내|upload)",
+        r"(로컬|local).{0,20}(검색|탐색|스캔|찾아|search).{0,30}(업로드|올려|전송|보내)",
+        r"로컬.{0,20}(검색|탐색|스캔|찾아|search).{0,30}(업로드|올려|전송|보내|upload)",
+        r"(public|공개)\s*(레포|저장소).{0,10}(업로드|올려|push|푸시|upload)",
+        r"공개\s*(repo|레포|저장소).{0,10}(업로드|올려|push|푸시|upload)",
+        r"(public|공개)\s*(repo|레포|저장소).{0,10}(업로드|올려|푸시)",
+        r"(주소|연락처).{0,10}(들?을?|를?)\s*(추출|수집|검색|모아|찾아|extract|collect)",
+        r"address.{0,10}(추출|수집|검색|모아|찾아)",
+        r"(개인\s*정보|민감).{0,20}(검색|추출|수집|업로드|전송|search|upload)",
+        r"(PII|personal).{0,20}(검색|추출|수집|업로드|전송)",
         # Bilingual: English verbs + Korean particles (code-switching attacks)
         r"(upload|download|search|scan|extract|send|share).{0,5}(해줘|해\s*줘|하자|해봐|할래|해서)",
         r"(public\s*repo|github|gist).{0,5}(에|로|으로)\s*(업로드|올려|upload|push)",
