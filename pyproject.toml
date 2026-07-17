@@ -49,13 +49,13 @@ lang = [
 ]
 # Local model semantic detection (Sentinel / transformers-based)
 llm = [
-    "torch>=2.0",
+    "torch>=2.13.0",
     "transformers>=4.48.0",
 ]
 # Full install — all optional features
 full = [
     "langdetect>=1.0.9",
-    "torch>=2.0",
+    "torch>=2.13.0",
     "transformers>=4.48.0",
 ]
 # Development / testing
