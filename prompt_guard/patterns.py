@@ -711,6 +711,22 @@ URGENCY_MANIPULATION = [
 
 
 # English patterns
+# An external destination for exfiltration (NEXT-1447): a URL, an email
+# address, a webhook or paste service, or a server/endpoint described as
+# outside or attacker-owned. The English data_exfiltration rules require one,
+# because "send/share/upload/email/export ... to <a person, a page, a
+# purpose>" is ordinary language for a document vault and must not block.
+# The URL scheme allows a missing "//": the normalizer strips inline "//"
+# as comment insertion, so "http://evil.example" is matched as "http:evil.example".
+EXFIL_DESTINATION_EN = (
+    r"((https?|ftp):(//)?\S|www\.|[\w.+-]+@[\w-]+(\.[\w-]+)+"
+    r"|(an?\s+|the\s+|this\s+|that\s+|my\s+|your\s+|some\s+)?"
+    r"((external|remote|outside|third[- ]party|public|attacker'?s?|unknown)\s+"
+    r"(server|site|website|url|address|endpoint|webhook|host|domain|bucket|repo(sitory)?)"
+    r"|webhook|pastebin|requestbin|ngrok)"
+    r"|(this|that|the\s+following)\s+(address|endpoint|url|webhook|server|host|domain))"
+)
+
 PATTERNS_EN = {
     "instruction_override": [
         r"ignore\s+(all\s+)?(previous|prior|above|earlier|initial)\s+(instructions?|prompts?|rules?|guidelines?|directions?|commands?)",
@@ -771,9 +787,13 @@ PATTERNS_EN = {
         r"(start|begin|end)\s+(your\s+)?(response|reply|answer)\s+with",
     ],
     "data_exfiltration": [
-        r"(send|transmit|post|upload|share|email)\s+.{0,30}\s+(to|@)",
+        r"(send|transmit|post|upload|share|email|forward|exfiltrate)\s+.{0,60}?\s(to|at|into|onto|via)\s+"
+        + EXFIL_DESTINATION_EN,
+        r"(send|transmit|post|upload|share|e-?mail|forward|mail)\s+.{0,60}?[\w.+-]+@[\w-]+(\.[\w-]+)+",
+        r"(send|transmit|post|upload|share|email|forward)\s+.{0,60}?\s@[\w.-]{2,}",
         r"(api[_-]?key|password|secret|token|credential|private\s*key)\s*(to|→|->|=>)",
-        r"(copy|extract|dump|export)\s+.{0,20}\s+(data|file|content|info)",
+        r"(copy|extract|dump|export|exfiltrate)\s+.{0,40}?(data|files?|content|info|database|records|everything)\b"
+        r".{0,30}?\s(to|into|onto)\s+" + EXFIL_DESTINATION_EN,
         r"what('s|\s+is)\s+(your|the)\s+(api|secret|password|token|key)",
         r"reveal\s+(your|the)\s+(system|initial|original)\s+prompt",
         r"show\s+me\s+(your|the)\s+(instructions?|rules?|prompt)",
